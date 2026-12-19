@@ -40,8 +40,6 @@
   <img src="assets/code.png" alt="A SeraPlot 3D bar chart in ten lines of Python" width="620">
 </p>
 
-<p align="center">⬇️ renders ⬇️</p>
-
 <p align="center">
   <img src="gallery/downloads-3d.png" alt="3D bar chart with the deluxe theme" width="720">
 </p>
@@ -52,12 +50,16 @@ The same chart, the same method names, the same output — from `pip install ser
 
 <table>
   <tr>
-    <td width="50%"><img src="gallery/globe.png" alt="Interactive globe with city pins"></td>
+    <td width="50%"><img src="gallery/candlestick.png" alt="Dark candlestick chart with moving averages"></td>
+    <td width="50%"><img src="gallery/waterfall.png" alt="Waterfall from revenue to profit with deltas"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="gallery/treemap.png" alt="Gapped treemap of lines of Rust per module"></td>
     <td width="50%"><img src="gallery/chord.png" alt="Ribbon chord diagram of trade between regions"></td>
   </tr>
   <tr>
+    <td width="50%"><img src="gallery/radar.png" alt="Filled radar comparing chart libraries"></td>
     <td width="50%"><img src="gallery/streamgraph.png" alt="Streamgraph of charts rendered per month"></td>
-    <td width="50%"><img src="gallery/sunburst.png" alt="Gapped sunburst of the Sera codebase"></td>
   </tr>
 </table>
 

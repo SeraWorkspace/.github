@@ -36,12 +36,15 @@
 
 ## One call, every chart
 
-```python
-import seraplot as sp
+<p align="center">
+  <img src="assets/code.png" alt="A SeraPlot 3D bar chart in ten lines of Python" width="620">
+</p>
 
-sp.bar_3d("Revenue", labels=["Q1", "Q2", "Q3", "Q4"], values=[42, 58, 51, 77]).show()
-sp.globe("Offices", lat=[48.85, 40.71, 35.68], lon=[2.35, -74.0, 139.69], values=[12, 30, 21]).save("offices.html")
-```
+<p align="center">⬇️ renders ⬇️</p>
+
+<p align="center">
+  <img src="gallery/downloads-3d.png" alt="3D bar chart with the deluxe theme" width="720">
+</p>
 
 The same chart, the same method names, the same output — from `pip install seraplot`, `npm i seraplot`, `dotnet add package SeraPlot` or Maven `io.github.feur25:seraplot`.
 
@@ -49,24 +52,12 @@ The same chart, the same method names, the same output — from `pip install ser
 
 <table>
   <tr>
-    <td><img src="gallery/bar_3d.png" alt="3D bars" width="260"></td>
-    <td><img src="gallery/globe.png" alt="Globe" width="260"></td>
-    <td><img src="gallery/sankey.png" alt="Sankey" width="260"></td>
+    <td width="50%"><img src="gallery/globe.png" alt="Interactive globe with city pins"></td>
+    <td width="50%"><img src="gallery/chord.png" alt="Ribbon chord diagram of trade between regions"></td>
   </tr>
   <tr>
-    <td><img src="gallery/sunburst.png" alt="Sunburst" width="260"></td>
-    <td><img src="gallery/scatter_3d.png" alt="3D scatter" width="260"></td>
-    <td><img src="gallery/choropleth.png" alt="Choropleth" width="260"></td>
-  </tr>
-  <tr>
-    <td><img src="gallery/chord.png" alt="Chord" width="260"></td>
-    <td><img src="gallery/heatmap3d.png" alt="3D heatmap" width="260"></td>
-    <td><img src="gallery/violin.png" alt="Violin" width="260"></td>
-  </tr>
-  <tr>
-    <td><img src="gallery/wordcloud.png" alt="Word cloud" width="260"></td>
-    <td><img src="gallery/candlestick.png" alt="Candlestick" width="260"></td>
-    <td><img src="gallery/parallel.png" alt="Parallel coordinates" width="260"></td>
+    <td width="50%"><img src="gallery/streamgraph.png" alt="Streamgraph of charts rendered per month"></td>
+    <td width="50%"><img src="gallery/sunburst.png" alt="Gapped sunburst of the Sera codebase"></td>
   </tr>
 </table>
 

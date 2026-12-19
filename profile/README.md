@@ -37,11 +37,7 @@
 ## One call, every chart
 
 <p align="center">
-  <img src="assets/code.png" alt="A SeraPlot 3D bar chart in ten lines of Python" width="620">
-</p>
-
-<p align="center">
-  <img src="gallery/downloads-3d.png" alt="3D bar chart with the deluxe theme" width="720">
+  <img src="assets/code-and-render.png" alt="Ten lines of Python on the left, the interactive 3D bar chart they produce on the right" width="900">
 </p>
 
 The same chart, the same method names, the same output — from `pip install seraplot`, `npm i seraplot`, `dotnet add package SeraPlot` or Maven `io.github.feur25:seraplot`.

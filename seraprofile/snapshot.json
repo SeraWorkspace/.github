@@ -1,0 +1,159 @@
+{
+  "first_commit": "2026-01-17",
+  "activity": {
+    "2026-01": 86,
+    "2026-02": 3,
+    "2026-03": 2,
+    "2026-04": 236,
+    "2026-05": 137,
+    "2026-06": 22,
+    "2026-07": 361,
+    "2026-08": 717,
+    "2026-09": 649,
+    "2026-10": 113,
+    "2026-11": 132,
+    "2026-12": 239
+  },
+  "repos": [
+    {
+      "name": "sera-desktop",
+      "url": "https://github.com/SeraWorkspace/sera-desktop",
+      "description": "Sera Desktop — the SeraPlot studio for Windows, macOS and Linux, written in Rust",
+      "stars": 1,
+      "latest": null
+    },
+    {
+      "name": "Sera-workspace",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace",
+      "description": "Sera — a pure-Rust data ecosystem: SeraPlot charts (2D, 3D, maps, live Pulse), SeraML and SeraDFrame, with Python, JavaScript/WASM, C#, C++ and Java bindings",
+      "stars": 1,
+      "latest": {
+        "repo": "Sera-workspace",
+        "tag": "v2.8.9.post5",
+        "name": "SeraPlot v2.8.9.post5",
+        "published": "2026-12-19",
+        "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.9.post5"
+      }
+    },
+    {
+      "name": "notebook-sera",
+      "url": "https://github.com/SeraWorkspace/notebook-sera",
+      "description": "",
+      "stars": 0,
+      "latest": null
+    },
+    {
+      "name": "seraplot-extention-vsce",
+      "url": "https://github.com/SeraWorkspace/seraplot-extention-vsce",
+      "description": "SeraPlot for VS Code — live preview, chart studio, gallery, theme studio and a built-in WebAssembly playground",
+      "stars": 0,
+      "latest": {
+        "repo": "seraplot-extention-vsce",
+        "tag": "v0.14.1",
+        "name": "SeraPlot for VS Code 0.14.1",
+        "published": "2026-12-19",
+        "url": "https://github.com/SeraWorkspace/seraplot-extention-vsce/releases/tag/v0.14.1"
+      }
+    }
+  ],
+  "releases": [
+    {
+      "repo": "seraplot-extention-vsce",
+      "tag": "v0.14.1",
+      "name": "SeraPlot for VS Code 0.14.1",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/seraplot-extention-vsce/releases/tag/v0.14.1"
+    },
+    {
+      "repo": "seraplot-extention-vsce",
+      "tag": "v0.14.0",
+      "name": "SeraPlot for VS Code 0.14.0",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/seraplot-extention-vsce/releases/tag/v0.14.0"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.9.post5",
+      "name": "SeraPlot v2.8.9.post5",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.9.post5"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.9.post4",
+      "name": "SeraPlot v2.8.9.post4",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.9.post4"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.9.post3",
+      "name": "SeraPlot v2.8.9.post3",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.9.post3"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.9.post2",
+      "name": "SeraPlot v2.8.9.post2",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.9.post2"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.9.post1",
+      "name": "SeraPlot v2.8.9.post1",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.9.post1"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.9",
+      "name": "SeraPlot v2.8.9",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.9"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.8.post1",
+      "name": "SeraPlot v2.8.8.post1",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.8.post1"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.8",
+      "name": "SeraPlot v2.8.8",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.8"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.7",
+      "name": "SeraPlot v2.8.7",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.7"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.5",
+      "name": "SeraPlot v2.8.5",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.5"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.4",
+      "name": "SeraPlot v2.8.4",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.4"
+    },
+    {
+      "repo": "Sera-workspace",
+      "tag": "v2.8.1",
+      "name": "SeraPlot v2.8.1",
+      "published": "2026-12-19",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/releases/tag/v2.8.1"
+    }
+  ]
+}

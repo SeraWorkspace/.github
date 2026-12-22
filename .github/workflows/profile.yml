@@ -1,0 +1,74 @@
+name: Profile
+
+on:
+  schedule:
+    - cron: "5 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Render as if today were this date (YYYY-MM-DD, Europe/Paris). Leave empty for today.
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "seraprofile/**"
+      - "tests/**"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the date rules
+        run: python -m unittest -v
+
+      - name: Render the profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENDER_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$RENDER_DATE" ]; then
+            python -m seraprofile --date "$RENDER_DATE" | tee render.log
+          else
+            python -m seraprofile | tee render.log
+          fi
+
+      - name: Publish when the README changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- profile/README.md; then
+            echo "README unchanged, nothing to publish."
+            exit 0
+          fi
+          summary="$(cat render.log)"
+          rm render.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A profile seraprofile/snapshot.json
+          git commit -m "chore(profile): refresh the organization profile" -m "$summary"
+          if git push origin HEAD:main; then
+            exit 0
+          fi
+          branch="profile/refresh"
+          git push --force origin "HEAD:refs/heads/$branch"
+          number="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[].number')"
+          if [ -z "$number" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "chore(profile): refresh the organization profile" --body "$summary"
+          fi
+          gh pr merge "$branch" --repo "$GITHUB_REPOSITORY" --merge --delete-branch

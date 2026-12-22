@@ -1,0 +1,262 @@
+{
+  "timezone": "Europe/Paris",
+  "organization": "SeraWorkspace",
+  "flagship": "SeraWorkspace/Sera-workspace",
+  "history": ["feur25/seraplot"],
+  "descriptions": {
+    "Sera-workspace": "SeraPlot, SeraML and SeraDFrame: the Rust engine and its Python, JavaScript/WASM, C#, C++ and Java bindings",
+    "notebook-sera": "Jupyter notebooks and worked examples",
+    "seraplot-extention-vsce": "SeraPlot for VS Code: live preview, Chart Studio, gallery and a WebAssembly playground",
+    "sera-desktop": "Sera Desktop: the SeraPlot studio for Windows, macOS and Linux"
+  },
+  "default": {
+    "id": "default",
+    "art": "default",
+    "priority": 0,
+    "rule": {"type": "always"},
+    "banner": {
+      "eyebrow": "SeraWorkspace",
+      "title": "SeraPlot",
+      "subtitle": "One Rust core. Every chart, in every language you ship."
+    },
+    "copy": {
+      "en": "",
+      "fr": ""
+    },
+    "palette": {
+      "light": {"bg": "#fbfaf7", "bg2": "#f1ede4", "ink": "#14213d", "muted": "#5b6475", "grid": "#e4dfd3", "accents": ["#1e3a8a", "#c9a46a", "#3b5bdb", "#8aa1d6"]},
+      "dark": {"bg": "#0d1424", "bg2": "#121d35", "ink": "#eef1f7", "muted": "#9aa6bd", "grid": "#1e2a44", "accents": ["#6d8ff0", "#d8b77c", "#a5b8f5", "#38508f"]}
+    }
+  },
+  "events": [
+    {
+      "id": "new-year",
+      "art": "new-year",
+      "priority": 90,
+      "rule": {"type": "fixed", "start": "12-31", "end": "01-03"},
+      "banner": {
+        "eyebrow": "SeraWorkspace · New Year",
+        "title": "Hello, {year}",
+        "subtitle": "New year, new data. Plot it well."
+      },
+      "copy": {
+        "en": "Best wishes for {year}. May your pipelines stay green and your axes stay honest.",
+        "fr": "Meilleurs vœux pour {year} : des pipelines au vert et des axes honnêtes."
+      },
+      "countdown": {
+        "target": "01-01",
+        "before": "{n} days until {year}",
+        "eve": "New Year's Eve: {year} starts tonight",
+        "day": "Happy New Year",
+        "after": "Happy New Year"
+      },
+      "palette": {
+        "light": {"bg": "#f6f4fb", "bg2": "#e9e5f6", "ink": "#1b1640", "muted": "#615c85", "grid": "#ddd8ee", "accents": ["#3b2f8f", "#c9a46a", "#d9486c", "#3d93b8"]},
+        "dark": {"bg": "#0a0a1f", "bg2": "#16123d", "ink": "#f4f1ff", "muted": "#a7a3c9", "grid": "#231e4f", "accents": ["#8f7cf0", "#f0c674", "#ff7a9a", "#6cc6e6"]}
+      }
+    },
+    {
+      "id": "seraplot-anniversary",
+      "art": "anniversary",
+      "priority": 85,
+      "rule": {"type": "anniversary", "source": "first_commit", "fallback": "2026-01-17", "length": 3},
+      "banner": {
+        "eyebrow": "SeraPlot · {ordinal} anniversary",
+        "title": "{years} {years_word} of SeraPlot",
+        "subtitle": "From a first commit to hundreds of chart variants."
+      },
+      "copy": {
+        "en": "SeraPlot turns {years} today: the first commit landed on {origin}. Thank you for building with us.",
+        "fr": "SeraPlot fête ses {years} {years_word_fr} : premier commit le {origin_fr}. Merci de construire avec nous."
+      },
+      "palette": {
+        "light": {"bg": "#fbf8f1", "bg2": "#f2e9d8", "ink": "#1e2a4a", "muted": "#6a6455", "grid": "#e8dfcd", "accents": ["#1e3a8a", "#c9a46a", "#d0694c", "#3b5bdb"]},
+        "dark": {"bg": "#0e1322", "bg2": "#1a1a2c", "ink": "#f5efe2", "muted": "#ada79a", "grid": "#262a40", "accents": ["#7b96f2", "#e2c27f", "#f08a6c", "#a5b8f5"]}
+      }
+    },
+    {
+      "id": "christmas",
+      "art": "christmas",
+      "priority": 80,
+      "rule": {"type": "fixed", "start": "12-01", "end": "12-26"},
+      "banner": {
+        "eyebrow": "SeraWorkspace · Winter edition",
+        "title": "Season's greetings",
+        "subtitle": "Every bar a branch, every point a light."
+      },
+      "copy": {
+        "en": "Warm wishes from the whole workspace, and thank you for every star, issue and pull request this year.",
+        "fr": "Joyeuses fêtes, et merci pour chaque étoile, issue et pull request de l'année."
+      },
+      "countdown": {
+        "target": "12-25",
+        "before": "{n} days until Christmas",
+        "eve": "Christmas Eve",
+        "day": "Merry Christmas",
+        "after": "Happy Boxing Day"
+      },
+      "palette": {
+        "light": {"bg": "#f7f5ef", "bg2": "#e8efe7", "ink": "#12301f", "muted": "#5a6b5f", "grid": "#dbe3d8", "accents": ["#1f5c3a", "#2f7d4f", "#b3262d", "#c9a46a"]},
+        "dark": {"bg": "#0a1712", "bg2": "#10261c", "ink": "#f1efe6", "muted": "#9db3a5", "grid": "#1b3328", "accents": ["#2f7d4f", "#3f9b63", "#e0464d", "#e2c27f"]}
+      }
+    },
+    {
+      "id": "end-of-year",
+      "art": "end-of-year",
+      "priority": 75,
+      "rule": {"type": "fixed", "start": "12-27", "end": "12-31"},
+      "banner": {
+        "eyebrow": "SeraWorkspace · Year in review",
+        "title": "{year}, in charts",
+        "subtitle": "{commit_count} commits and {release_count} releases this year."
+      },
+      "copy": {
+        "en": "That was {year}. The chart above is real: commits to the SeraPlot engine, month by month.",
+        "fr": "Voilà {year}. Le graphique ci-dessus est réel : les commits du moteur SeraPlot, mois par mois."
+      },
+      "palette": {
+        "light": {"bg": "#f7f7f5", "bg2": "#ebe9e2", "ink": "#191919", "muted": "#6a6a66", "grid": "#e1e0da", "accents": ["#1e3a8a", "#c9a46a", "#3b5bdb", "#9aa5bf"]},
+        "dark": {"bg": "#0c0c0e", "bg2": "#18181e", "ink": "#f2f1ee", "muted": "#a2a1a8", "grid": "#24242b", "accents": ["#7b96f2", "#e2c27f", "#aab9f7", "#4a5170"]}
+      }
+    },
+    {
+      "id": "april-fools",
+      "art": "april-fools",
+      "priority": 70,
+      "rule": {"type": "fixed", "start": "04-01", "end": "04-01"},
+      "banner": {
+        "eyebrow": "SeraWorkspace · Product update",
+        "title": "Every chart is now a pie chart",
+        "subtitle": "Effective immediately. Bars have been notified."
+      },
+      "copy": {
+        "en": "Breaking: following popular demand from nobody, all 400 variants now render as pie charts. Check the date.",
+        "fr": "Exclusif : à la demande générale de personne, les 400 variantes deviennent des camemberts. Regardez la date."
+      },
+      "palette": {
+        "light": {"bg": "#fffdf4", "bg2": "#eef2ff", "ink": "#1d2340", "muted": "#646b85", "grid": "#e6e8f0", "accents": ["#3b5bdb", "#f59f00", "#e8590c", "#2f9e44"]},
+        "dark": {"bg": "#10131f", "bg2": "#171c33", "ink": "#f1f3fb", "muted": "#a1a8c3", "grid": "#232a45", "accents": ["#748ffc", "#ffc53d", "#ff8a4c", "#51cf66"]}
+      }
+    },
+    {
+      "id": "lunar-new-year",
+      "art": "lunar-new-year",
+      "priority": 60,
+      "rule": {
+        "type": "table",
+        "length": 7,
+        "dates": {
+          "2025": {"date": "01-29", "label": "Snake"},
+          "2026": {"date": "02-17", "label": "Horse"},
+          "2027": {"date": "02-06", "label": "Goat"},
+          "2028": {"date": "01-26", "label": "Monkey"},
+          "2029": {"date": "02-13", "label": "Rooster"},
+          "2030": {"date": "02-03", "label": "Dog"},
+          "2031": {"date": "01-23", "label": "Pig"},
+          "2032": {"date": "02-11", "label": "Rat"},
+          "2033": {"date": "01-31", "label": "Ox"},
+          "2034": {"date": "02-19", "label": "Tiger"},
+          "2035": {"date": "02-08", "label": "Rabbit"},
+          "2036": {"date": "01-28", "label": "Dragon"}
+        }
+      },
+      "banner": {
+        "eyebrow": "SeraWorkspace · Lunar New Year",
+        "title": "Year of the {label}",
+        "subtitle": "Lanterns up, lollipop-chart style."
+      },
+      "copy": {
+        "en": "Happy Lunar New Year. Wishing you a prosperous Year of the {label}.",
+        "fr": "Bonne année lunaire, et une belle année du {label_fr}."
+      },
+      "labels_fr": {"Snake": "Serpent", "Horse": "Cheval", "Goat": "Chèvre", "Monkey": "Singe", "Rooster": "Coq", "Dog": "Chien", "Pig": "Cochon", "Rat": "Rat", "Ox": "Buffle", "Tiger": "Tigre", "Rabbit": "Lapin", "Dragon": "Dragon"},
+      "palette": {
+        "light": {"bg": "#fbf5ee", "bg2": "#f4e3d4", "ink": "#3a0d0d", "muted": "#7a5a4f", "grid": "#ecd9c8", "accents": ["#b3202a", "#d6a23d", "#7a1016", "#e8c47a"]},
+        "dark": {"bg": "#180607", "bg2": "#2a0b0c", "ink": "#fbefe2", "muted": "#c9a99a", "grid": "#3a1414", "accents": ["#e0393f", "#f0c060", "#a3161e", "#f5d98f"]}
+      }
+    },
+    {
+      "id": "easter",
+      "art": "easter",
+      "priority": 60,
+      "rule": {"type": "easter", "offset": -2, "length": 4},
+      "banner": {
+        "eyebrow": "SeraWorkspace · Spring edition",
+        "title": "Happy Easter",
+        "subtitle": "Hand-painted with sparklines, bars and scatter."
+      },
+      "copy": {
+        "en": "Happy Easter. The eggs above are decorated with real chart marks; no pastel gradients were harmed.",
+        "fr": "Joyeuses Pâques. Les œufs sont décorés de vraies marques de graphiques."
+      },
+      "palette": {
+        "light": {"bg": "#fbfaf3", "bg2": "#ecf3e6", "ink": "#24331f", "muted": "#6b7563", "grid": "#e2e8d8", "accents": ["#6b9b4e", "#d97a9b", "#5f86cf", "#e2b13c"]},
+        "dark": {"bg": "#10160f", "bg2": "#18241a", "ink": "#f2f5ec", "muted": "#a8b59e", "grid": "#233020", "accents": ["#8fc46e", "#f0a8c2", "#a9c3f5", "#f5d77a"]}
+      }
+    },
+    {
+      "id": "halloween",
+      "art": "halloween",
+      "priority": 60,
+      "rule": {"type": "fixed", "start": "10-25", "end": "10-31"},
+      "banner": {
+        "eyebrow": "SeraWorkspace · October edition",
+        "title": "Spooky candlesticks",
+        "subtitle": "The only chart that comes with its own flames."
+      },
+      "copy": {
+        "en": "Happy Halloween. Our candlestick charts are lit for the season; the bats are strictly decorative.",
+        "fr": "Joyeux Halloween. Nos chandeliers sont allumés pour l'occasion ; les chauves-souris sont décoratives."
+      },
+      "countdown": {
+        "target": "10-31",
+        "before": "{n} days until Halloween",
+        "eve": "Halloween is tomorrow",
+        "day": "Happy Halloween",
+        "after": "Happy Halloween"
+      },
+      "palette": {
+        "light": {"bg": "#f6f0e6", "bg2": "#e6d8c2", "ink": "#2b1d12", "muted": "#78634f", "grid": "#ddcdb4", "accents": ["#d9480f", "#5f3dc4", "#2b1d12", "#e8a317"]},
+        "dark": {"bg": "#0f0b14", "bg2": "#1d1329", "ink": "#f7ecdf", "muted": "#b4a3b9", "grid": "#2a1d36", "accents": ["#ff7a1a", "#9775fa", "#3b2a4a", "#ffc94d"]}
+      }
+    },
+    {
+      "id": "valentines",
+      "art": "valentines",
+      "priority": 50,
+      "rule": {"type": "fixed", "start": "02-13", "end": "02-14"},
+      "banner": {
+        "eyebrow": "SeraWorkspace · February 14",
+        "title": "Plotted with love",
+        "subtitle": "x = 16 sin³t,  y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t"
+      },
+      "copy": {
+        "en": "Happy Valentine's Day. The heart above is a parametric line chart, sampled at sixty points.",
+        "fr": "Joyeuse Saint-Valentin. Le cœur ci-dessus est une courbe paramétrique échantillonnée sur soixante points."
+      },
+      "palette": {
+        "light": {"bg": "#fdf6f6", "bg2": "#f8e3e7", "ink": "#3d1020", "muted": "#86606b", "grid": "#f0d9dd", "accents": ["#c2185b", "#e8798f", "#7a1035", "#c9a46a"]},
+        "dark": {"bg": "#1a0b12", "bg2": "#2b0f1d", "ink": "#fbeef2", "muted": "#c6a2ae", "grid": "#3a1626", "accents": ["#ff4f8b", "#ff9db1", "#b0215a", "#e2c27f"]}
+      }
+    },
+    {
+      "id": "fresh-release",
+      "art": "release",
+      "priority": 30,
+      "rule": {"type": "release", "window": 7},
+      "banner": {
+        "eyebrow": "SeraWorkspace · Just released",
+        "title": "{release_name}",
+        "subtitle": "Out now in {release_repo}."
+      },
+      "copy": {
+        "en": "Fresh off the press: {release_name} shipped on {release_date}.",
+        "fr": "Tout juste publié : {release_name}, sorti le {release_date_fr}."
+      },
+      "palette": {
+        "light": {"bg": "#f4f7fd", "bg2": "#e5edfb", "ink": "#102048", "muted": "#5b6683", "grid": "#dbe3f2", "accents": ["#1e3a8a", "#2f9e44", "#c9a46a", "#7b96f2"]},
+        "dark": {"bg": "#0a1222", "bg2": "#10203c", "ink": "#eef3ff", "muted": "#98a6c4", "grid": "#1b2a48", "accents": ["#7b96f2", "#51cf66", "#e2c27f", "#3b5bdb"]}
+      }
+    }
+  ]
+}

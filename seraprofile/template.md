@@ -51,7 +51,7 @@ chart = sp.bar("Revenue by quarter", labels=["Q1", "Q2", "Q3", "Q4"], values=[24
 chart.save("revenue.html")
 ```
 
-<p align="center"><a href="https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html">Install</a> · <a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">Chart gallery</a> · <a href="https://seraworkspace.github.io/Sera-workspace/compare/why-seraplot.html">Why SeraPlot</a> · <a href="https://seraworkspace.github.io/Sera-workspace/compare/plotly.html">SeraPlot vs Plotly</a> · <a href="https://seraworkspace.github.io/Sera-workspace/compare/matplotlib.html">SeraPlot vs Matplotlib</a></p>
+<p align="center"><a href="https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html">Install</a> · <a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">Chart gallery</a></p>
 
 ## Gallery
 

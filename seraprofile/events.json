@@ -4,7 +4,7 @@
   "flagship": "SeraWorkspace/Sera-workspace",
   "history": ["feur25/seraplot"],
   "descriptions": {
-    "Sera-workspace": "SeraPlot, SeraML and SeraDFrame: the Rust engine and its Python, JavaScript/WASM, C#, C++ and Java bindings",
+    "Sera-workspace": "SeraPlot: the Rust chart engine and its Python, JavaScript/WASM, C#, C++ and Java bindings",
     "notebook-sera": "Jupyter notebooks and worked examples",
     "seraplot-extention-vsce": "SeraPlot for VS Code: live preview, Chart Studio, gallery and a WebAssembly playground",
     "sera-desktop": "Sera Desktop: the SeraPlot studio for Windows, macOS and Linux"

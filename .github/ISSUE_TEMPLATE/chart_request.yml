@@ -1,6 +1,6 @@
 name: Chart request
 description: Ask for a new chart type or a new variant of an existing chart
-labels: [chart request, needs triage]
+labels: [new chart, needs triage]
 body:
   - type: input
     id: chart

@@ -2,6 +2,9 @@
 {{note}}
 <h3 align="center">A pure-Rust data ecosystem: charts, machine learning and dataframes, in every language you ship.</h3>
 
+<p align="center"><b>SeraPlot</b> draws interactive charts in Rust and hands you one self-contained HTML file, from Python, JavaScript, C#, Java or C++.<br>
+47 2D chart families, 55 3D charts and 7 map types. An open-source, MIT-licensed alternative to Plotly and Matplotlib.</p>
+
 <p align="center">
   <a href="https://seraworkspace.github.io/Sera-workspace/"><img src="https://img.shields.io/badge/docs-seraworkspace.github.io-2b4aa8?style=for-the-badge" alt="Documentation"></a>
   <a href="https://github.com/SeraWorkspace/Sera-workspace/discussions"><img src="https://img.shields.io/badge/community-discussions-c9a46a?style=for-the-badge" alt="Discussions"></a>
@@ -10,6 +13,7 @@
 
 <p align="center">
   <a href="https://pypi.org/project/seraplot/"><img src="https://img.shields.io/pypi/v/seraplot?label=PyPI&color=3776ab&logo=python&logoColor=white" alt="PyPI"></a>
+  <a href="https://pypistats.org/packages/seraplot"><img src="https://img.shields.io/pypi/dm/seraplot?label=downloads&color=3776ab" alt="PyPI downloads per month"></a>
   <a href="https://www.npmjs.com/package/seraplot"><img src="https://img.shields.io/npm/v/seraplot?label=npm&color=cb3837&logo=npm&logoColor=white" alt="npm"></a>
   <a href="https://www.nuget.org/packages/SeraPlot"><img src="https://img.shields.io/nuget/v/SeraPlot?label=NuGet&color=512bd4&logo=nuget&logoColor=white" alt="NuGet"></a>
   <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot"><img src="https://img.shields.io/maven-central/v/io.github.feur25/seraplot?label=Maven&color=e76f00&logo=apachemaven&logoColor=white" alt="Maven Central"></a>
@@ -40,6 +44,15 @@
 
 The same chart, the same method names, the same output: `pip install seraplot`, `npm i seraplot`, `dotnet add package SeraPlot` or Maven `io.github.feur25:seraplot`.
 
+```python
+import seraplot as sp
+
+chart = sp.bar("Revenue by quarter", labels=["Q1", "Q2", "Q3", "Q4"], values=[24, 38, 17, 42])
+chart.save("revenue.html")
+```
+
+<p align="center"><a href="https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html">Install</a> · <a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">Chart gallery</a> · <a href="https://seraworkspace.github.io/Sera-workspace/compare/why-seraplot.html">Why SeraPlot</a> · <a href="https://seraworkspace.github.io/Sera-workspace/compare/plotly.html">SeraPlot vs Plotly</a> · <a href="https://seraworkspace.github.io/Sera-workspace/compare/matplotlib.html">SeraPlot vs Matplotlib</a></p>
+
 ## Gallery
 
 <table>
@@ -64,6 +77,7 @@ The same chart, the same method names, the same output: `pip install seraplot`, 
 - **Rust all the way down.** No Python, JavaScript or C++ runtime in the rendering path; bindings are thin.
 - **Self-contained output.** Every chart is a single HTML file or an embeddable fragment: no CDN, works offline.
 - **Fast on big data.** Sampling budgets, chunking and native CPU paths keep million-point charts interactive.
+- **Measured, not claimed.** In a fresh process the median chart builds 11× faster than with Plotly and 39× faster than with Matplotlib, and a self-contained file weighs 34.9 KB against 4.46 MB for Plotly. Raw CSVs and scripts live in [`tools/benchmarks`](https://github.com/SeraWorkspace/Sera-workspace/tree/main/tools/benchmarks).
 - **A framework, not a pile of functions.** Chart families, variants, aliases and methods are registered declaratively, so a new chart lights up in every language at once.
 {{stats}}
 ## Join in

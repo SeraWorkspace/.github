@@ -1,6 +1,6 @@
 {{banner}}
 {{note}}
-<h3 align="center">A pure-Rust data ecosystem: charts, machine learning and dataframes, in every language you ship.</h3>
+<h3 align="center">SeraPlot: a pure-Rust charting engine, in every language you ship.</h3>
 
 <p align="center">
   <a href="https://seraworkspace.github.io/Sera-workspace/"><img src="https://img.shields.io/badge/docs-seraworkspace.github.io-2b4aa8?style=for-the-badge" alt="Documentation"></a>
@@ -27,7 +27,7 @@
 
 | Project | What it is |
 |---|---|
-| **[SeraPlot · Sera-workspace](https://github.com/SeraWorkspace/Sera-workspace)** | The engine. **SeraPlot** (400+ chart variants: 2D, real 3D, maps and globes, live Pulse streaming), **SeraML** and **SeraDFrame**: one Rust core, bound to Python, JavaScript/WASM, C#, C++ and Java. |
+| **[SeraPlot · Sera-workspace](https://github.com/SeraWorkspace/Sera-workspace)** | The engine. **SeraPlot**: 400+ chart variants (2D, real 3D, maps and globes, live Pulse streaming) from one Rust core, bound to Python, JavaScript/WASM, C#, C++ and Java. |
 | **[Sera Desktop](https://github.com/SeraWorkspace/sera-desktop)** | The SeraPlot studio for Windows, macOS and Linux, written in Rust. Open a dataset, build charts without code, run notebooks, export anywhere. |
 | **[SeraPlot for VS Code](https://github.com/SeraWorkspace/seraplot-extention-vsce)** | Live preview, Chart Studio, gallery, theme studio and a built-in WebAssembly playground, right in the editor. |
 | **[Notebooks](https://github.com/SeraWorkspace/notebook-sera)** | Worked examples and Jupyter notebooks: chart methods, trace styles and canvas recipes. |

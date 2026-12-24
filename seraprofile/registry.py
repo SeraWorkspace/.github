@@ -1,107 +1,23 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date
+from functools import cache
 from pathlib import Path
 from typing import Any
 
-from .dates import Window, anniversary_window, days_until, easter_window, fixed_window, month_day
+from .common import first
+from .dates import Window, days_until
+from .rules import ReleaseRule, Rule, parse_rule
+from .snapshot import Snapshot
+from .theme import Palette
+from .wording import date_en, date_fr
 
-MONTHS_EN = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-MONTHS_FR = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
 REGISTRY_PATH = Path(__file__).with_name("events.json")
 
-
-@dataclass(frozen=True)
-class Release:
-    repo: str
-    tag: str
-    name: str
-    published: date
-    url: str
-
-    def to_dict(self) -> dict[str, str]:
-        return {"repo": self.repo, "tag": self.tag, "name": self.name, "published": self.published.isoformat(), "url": self.url}
-
-    @staticmethod
-    def from_dict(data: dict[str, Any]) -> Release:
-        return Release(data["repo"], data["tag"], data["name"], date.fromisoformat(data["published"]), data["url"])
-
-
-@dataclass(frozen=True)
-class Repo:
-    name: str
-    url: str
-    description: str
-    stars: int
-    latest: Release | None
-
-    def to_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "url": self.url, "description": self.description, "stars": self.stars, "latest": self.latest.to_dict() if self.latest else None}
-
-    @staticmethod
-    def from_dict(data: dict[str, Any]) -> Repo:
-        latest = data.get("latest")
-        return Repo(data["name"], data["url"], data.get("description", ""), int(data.get("stars", 0)), Release.from_dict(latest) if latest else None)
-
-
-@dataclass(frozen=True)
-class Snapshot:
-    repos: tuple[Repo, ...] = ()
-    releases: tuple[Release, ...] = ()
-    first_commit: date | None = None
-    activity: dict[str, int] = field(default_factory=dict)
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "first_commit": self.first_commit.isoformat() if self.first_commit else None,
-            "activity": dict(sorted(self.activity.items())),
-            "repos": [repo.to_dict() for repo in self.repos],
-            "releases": [release.to_dict() for release in self.releases],
-        }
-
-    @staticmethod
-    def from_dict(data: dict[str, Any]) -> Snapshot:
-        first = data.get("first_commit")
-        return Snapshot(
-            tuple(Repo.from_dict(item) for item in data.get("repos", [])),
-            tuple(Release.from_dict(item) for item in data.get("releases", [])),
-            date.fromisoformat(first) if first else None,
-            {str(key): int(value) for key, value in data.get("activity", {}).items()},
-        )
-
-    def recent_releases(self, day: date, window: int) -> list[Release]:
-        fresh = [release for release in self.releases if 0 <= (day - release.published).days < window]
-        return sorted(fresh, key=lambda release: (release.published, release.repo, release.tag), reverse=True)
-
-    def monthly_releases(self, year: int, until: date | None = None) -> list[int]:
-        counts = [0] * 12
-        for release in self.releases:
-            if release.published.year == year and (until is None or release.published <= until):
-                counts[release.published.month - 1] += 1
-        return counts
-
-    def monthly_commits(self, year: int) -> list[int]:
-        return [self.activity.get(f"{year}-{month:02d}", 0) for month in range(1, 13)]
-
-
-@dataclass(frozen=True)
-class Match:
-    event: dict[str, Any]
-    window: Window
-    values: dict[str, str] = field(default_factory=dict)
-
-    @property
-    def id(self) -> str:
-        return str(self.event["id"])
-
-    @property
-    def priority(self) -> int:
-        return int(self.event.get("priority", 0))
-
-    def text(self, template: str) -> str:
-        return template.format_map(Placeholders(self.values))
+Spec = Mapping[str, Any]
 
 
 class Placeholders(dict[str, str]):
@@ -109,119 +25,203 @@ class Placeholders(dict[str, str]):
         return "{" + key + "}"
 
 
-def load_registry(path: Path = REGISTRY_PATH) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+def fill(template: str, values: Mapping[str, str]) -> str:
+    return template.format_map(Placeholders(values))
 
 
-def date_en(day: date) -> str:
-    return f"{MONTHS_EN[day.month - 1]} {day.day}, {day.year}"
+@dataclass(frozen=True, slots=True)
+class Banner:
+    eyebrow: str
+    title: str
+    subtitle: str
+
+    @classmethod
+    def from_dict(cls, data: Spec) -> Banner:
+        return cls(
+            eyebrow=data["eyebrow"],
+            title=data["title"],
+            subtitle=data["subtitle"],
+        )
+
+    def filled(self, values: Mapping[str, str]) -> Banner:
+        return Banner(
+            eyebrow=fill(self.eyebrow, values),
+            title=fill(self.title, values),
+            subtitle=fill(self.subtitle, values),
+        )
 
 
-def date_fr(day: date) -> str:
-    return f"{'1er' if day.day == 1 else day.day} {MONTHS_FR[day.month - 1]} {day.year}"
+@dataclass(frozen=True, slots=True)
+class Copy:
+    en: str = ""
+    fr: str = ""
+
+    @classmethod
+    def from_dict(cls, data: Spec) -> Copy:
+        return cls(en=str(data.get("en", "")), fr=str(data.get("fr", "")))
 
 
-def ordinal(value: int) -> str:
-    suffix = "th" if 10 <= value % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(value % 10, "th")
-    return f"{value}{suffix}"
+@dataclass(frozen=True, slots=True)
+class Countdown:
+    target: str
+    before: str
+    eve: str
+    day: str
+    after: str
+
+    @classmethod
+    def from_dict(cls, data: Spec) -> Countdown:
+        return cls(
+            target=data["target"],
+            before=str(data["before"]),
+            eve=str(data["eve"]),
+            day=str(data["day"]),
+            after=str(data["after"]),
+        )
+
+    def phrase(self, remaining: int) -> str:
+        if remaining > 1:
+            return self.before.replace("{n}", str(remaining))
+
+        return {1: self.eve, 0: self.day}.get(remaining, self.after)
 
 
-def rule_window(event: dict[str, Any], day: date, snapshot: Snapshot) -> tuple[Window, dict[str, str]] | None:
-    rule = event["rule"]
-    kind = rule["type"]
-    if kind == "always":
-        return Window(day, day), {}
-    if kind == "fixed":
-        window = fixed_window(rule["start"], rule["end"], day)
-        return (window, {}) if window else None
-    if kind == "easter":
-        window = easter_window(int(rule.get("offset", 0)), int(rule.get("length", 1)), day)
-        return (window, {}) if window else None
-    if kind == "table":
-        length = int(rule.get("length", 1))
-        for year in (day.year - 1, day.year):
-            entry = rule["dates"].get(str(year))
-            if not entry:
-                continue
-            start = month_day(entry["date"], year)
-            window = Window(start, start + timedelta(days=length - 1))
-            if window.contains(day):
-                label = str(entry.get("label", ""))
-                return window, {"label": label, "label_fr": str(event.get("labels_fr", {}).get(label, label))}
-        return None
-    if kind == "anniversary":
-        origin = snapshot.first_commit or date.fromisoformat(rule["fallback"])
-        found = anniversary_window(origin, int(rule.get("length", 1)), day)
-        if not found:
-            return None
-        window, years = found
-        return window, {
-            "years": str(years),
-            "years_word": "year" if years == 1 else "years",
-            "years_word_fr": "an" if years == 1 else "ans",
-            "ordinal": ordinal(years),
-            "origin": date_en(origin),
-            "origin_fr": date_fr(origin),
-        }
-    if kind == "release":
-        span = int(rule.get("window", 7))
-        fresh = snapshot.recent_releases(day, span)
-        if not fresh:
-            return None
-        newest = fresh[0]
-        window = Window(newest.published, newest.published + timedelta(days=span - 1))
-        return window, {
-            "release_name": newest.name,
-            "release_tag": newest.tag,
-            "release_repo": newest.repo,
-            "release_url": newest.url,
-            "release_date": date_en(newest.published),
-            "release_date_fr": date_fr(newest.published),
-        }
-    raise ValueError(f"unknown rule type: {kind}")
+@dataclass(frozen=True, slots=True)
+class Event:
+    id: str
+    art: str
+    priority: int
+    rule: Rule
+    banner: Banner
+    copy: Copy
+    palettes: Mapping[str, Palette]
+    countdown: Countdown | None = None
+
+    @classmethod
+    def from_dict(cls, data: Spec) -> Event:
+        countdown = data.get("countdown")
+
+        return cls(
+            id=str(data["id"]),
+            art=str(data["art"]),
+            priority=int(data.get("priority", 0)),
+            rule=parse_rule(data),
+            banner=Banner.from_dict(data["banner"]),
+            copy=Copy.from_dict(data.get("copy", {})),
+            palettes=Palette.modes(data["palette"]),
+            countdown=Countdown.from_dict(countdown) if countdown else None,
+        )
+
+    def countdown_text(self, window: Window, day: date) -> str:
+        if self.countdown is None:
+            return ""
+
+        remaining = days_until(window, self.countdown.target, day)
+        return self.countdown.phrase(remaining)
 
 
-def countdown(event: dict[str, Any], window: Window, day: date) -> str:
-    spec = event.get("countdown")
-    if not spec:
-        return ""
-    remaining = days_until(window, spec["target"], day)
-    if remaining > 1:
-        return str(spec["before"]).replace("{n}", str(remaining))
-    if remaining == 1:
-        return str(spec["eve"])
-    if remaining == 0:
-        return str(spec["day"])
-    return str(spec["after"])
+@dataclass(frozen=True, slots=True)
+class Match:
+    event: Event
+    window: Window
+    values: Mapping[str, str] = field(default_factory=dict)
+
+    @property
+    def id(self) -> str:
+        return self.event.id
+
+    @property
+    def priority(self) -> int:
+        return self.event.priority
+
+    @property
+    def banner(self) -> Banner:
+        return self.event.banner.filled(self.values)
+
+    @property
+    def rank(self) -> tuple[int, int, str]:
+        return -self.priority, self.window.length, self.id
+
+    def text(self, template: str) -> str:
+        return fill(template, self.values)
 
 
-def match_event(event: dict[str, Any], day: date, snapshot: Snapshot) -> Match | None:
-    found = rule_window(event, day, snapshot)
-    if not found:
-        return None
-    window, extra = found
-    values = {
-        "year": str(window.end.year),
+def shared_values(window: Window, day: date, snapshot: Snapshot) -> dict[str, str]:
+    year = window.end.year
+    releases = sum(snapshot.monthly_releases(year, day))
+    commits = sum(snapshot.monthly_commits(year))
+
+    return {
+        "year": str(year),
         "today": date_en(day),
         "today_fr": date_fr(day),
-        "release_count": str(sum(snapshot.monthly_releases(window.end.year, day))),
-        "commit_count": f"{sum(snapshot.monthly_commits(window.end.year)):,}",
-        **extra,
+        "release_count": str(releases),
+        "commit_count": f"{commits:,}",
     }
-    match = Match(event, window, values)
-    values["countdown"] = match.text(countdown(event, window, day))
-    return match
 
 
-def active_events(registry: dict[str, Any], day: date, snapshot: Snapshot) -> list[Match]:
-    found = [match for event in registry["events"] if (match := match_event(event, day, snapshot))]
-    return sorted(found, key=lambda match: (-match.priority, match.window.length, match.id))
+def match_event(event: Event, day: date, snapshot: Snapshot) -> Match | None:
+    found = event.rule.resolve(day, snapshot)
+
+    if found is None:
+        return None
+
+    window, extra = found
+    values = {**shared_values(window, day, snapshot), **extra}
+    values["countdown"] = fill(event.countdown_text(window, day), values)
+
+    return Match(event=event, window=window, values=values)
 
 
-def select_event(registry: dict[str, Any], day: date, snapshot: Snapshot) -> Match:
-    found = active_events(registry, day, snapshot)
-    if found:
-        return found[0]
-    fallback = match_event(registry["default"], day, snapshot)
-    assert fallback is not None
-    return fallback
+@dataclass(frozen=True, slots=True)
+class Registry:
+    organization: str
+    flagship: str
+    default: Event
+    events: tuple[Event, ...]
+    history: tuple[str, ...] = ()
+    descriptions: Mapping[str, str] = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, data: Spec) -> Registry:
+        return cls(
+            organization=str(data["organization"]),
+            flagship=str(data["flagship"]),
+            default=Event.from_dict(data["default"]),
+            events=tuple(Event.from_dict(event) for event in data["events"]),
+            history=tuple(data.get("history", [])),
+            descriptions=dict(data.get("descriptions", {})),
+        )
+
+    def event(self, identifier: str) -> Event:
+        found = first(self.events, lambda event: event.id == identifier)
+
+        if found is None:
+            raise KeyError(identifier)
+
+        return found
+
+    @property
+    def release_window(self) -> int:
+        spans = (event.rule.span for event in self.events if isinstance(event.rule, ReleaseRule))
+        return next(spans, 7)
+
+    def matches(self, day: date, snapshot: Snapshot) -> list[Match]:
+        found = (match_event(event, day, snapshot) for event in self.events)
+        return sorted((match for match in found if match), key=lambda match: match.rank)
+
+    def select(self, day: date, snapshot: Snapshot) -> Match:
+        found = self.matches(day, snapshot)
+
+        if found:
+            return found[0]
+
+        fallback = match_event(self.default, day, snapshot)
+        assert fallback is not None
+        return fallback
+
+
+@cache
+def load_registry(path: Path = REGISTRY_PATH) -> Registry:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return Registry.from_dict(data)

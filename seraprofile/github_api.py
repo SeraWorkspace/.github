@@ -5,43 +5,85 @@ import os
 import re
 import time
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from collections import Counter
+from collections.abc import Mapping
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from .registry import Release, Repo, Snapshot
+from .common import first, unique_by
+from .snapshot import Release, Repo, Snapshot, newest_first
 
 API = "https://api.github.com"
+
+HEADERS = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "seraworkspace-profile",
+    "X-GitHub-Api-Version": "2022-11-28",
+}
+
+TOKENS = ("GITHUB_TOKEN", "GH_TOKEN")
+
 LAST_PAGE = re.compile(r'<([^>]+)>;\s*rel="last"')
+
+PAGING = {"size": 100, "pages": 10, "timeout": 30}
+
+RETRY = {"attempts": 6, "pause": 2, "step": 2}
+
+Item = Mapping[str, Any]
+
+
+def auth_headers() -> dict[str, str]:
+    headers = dict(HEADERS)
+    token = first(os.environ.get(name) for name in TOKENS)
+
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    return headers
 
 
 def request(path: str) -> tuple[Any, dict[str, str]]:
     url = path if path.startswith("http") else f"{API}{path}"
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "seraworkspace-profile", "X-GitHub-Api-Version": "2022-11-28"}
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+    query = urllib.request.Request(url, headers=auth_headers())
+
+    with urllib.request.urlopen(query, timeout=PAGING["timeout"]) as response:
         body = response.read().decode("utf-8")
-        return (json.loads(body) if body.strip() else None), dict(response.headers.items())
+        payload = json.loads(body) if body.strip() else None
+        return payload, dict(response.headers.items())
 
 
 def published_day(stamp: str) -> date:
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).date()
 
 
+def is_published(item: Item) -> bool:
+    return not item.get("draft") and bool(item.get("published_at"))
+
+
+def to_release(item: Item, label: str) -> Release:
+    tag = str(item["tag_name"])
+
+    return Release(
+        repo=label,
+        tag=tag,
+        name=str(item.get("name") or tag),
+        published=published_day(item["published_at"]),
+        url=str(item["html_url"]),
+    )
+
+
 def repo_releases(full_name: str, label: str | None = None) -> list[Release]:
+    owner = label or full_name.split("/")[1]
+    size = PAGING["size"]
     found: list[Release] = []
-    page = 1
-    while page <= 10:
-        items, _ = request(f"/repos/{full_name}/releases?per_page=100&page={page}")
-        for item in items:
-            if item.get("draft") or not item.get("published_at"):
-                continue
-            tag = str(item["tag_name"])
-            found.append(Release(label or full_name.split("/")[1], tag, str(item.get("name") or tag), published_day(item["published_at"]), str(item["html_url"])))
-        if len(items) < 100:
+
+    for page in range(1, PAGING["pages"] + 1):
+        items, _ = request(f"/repos/{full_name}/releases?per_page={size}&page={page}")
+        found.extend(to_release(item, owner) for item in items if is_published(item))
+
+        if len(items) < size:
             break
-        page += 1
+
     return found
 
 
@@ -49,47 +91,83 @@ def first_commit(full_name: str) -> date | None:
     items, headers = request(f"/repos/{full_name}/commits?per_page=1")
     link = headers.get("Link") or headers.get("link") or ""
     last = LAST_PAGE.search(link)
+
     if last:
         items, _ = request(last.group(1))
+
     if not items:
         return None
+
     return published_day(items[-1]["commit"]["author"]["date"])
 
 
-def commit_activity(full_name: str) -> dict[str, int]:
-    for attempt in range(6):
+def weekly_stats(full_name: str) -> list[Item]:
+    for attempt in range(RETRY["attempts"]):
         weeks, _ = request(f"/repos/{full_name}/stats/commit_activity")
+
         if isinstance(weeks, list) and weeks:
-            break
-        time.sleep(2 + attempt * 2)
-    else:
-        return {}
-    months: dict[str, int] = {}
-    for week in weeks:
-        start = datetime.fromtimestamp(int(week["week"]), timezone.utc).date()
+            return weeks
+
+        time.sleep(RETRY["pause"] + attempt * RETRY["step"])
+
+    return []
+
+
+def commit_activity(full_name: str) -> dict[str, int]:
+    months: Counter[str] = Counter()
+
+    for week in weekly_stats(full_name):
+        start = datetime.fromtimestamp(int(week["week"]), UTC).date()
+
         for offset, count in enumerate(week.get("days", [])):
             if count:
-                key = (start + timedelta(days=offset)).strftime("%Y-%m")
-                months[key] = months.get(key, 0) + int(count)
-    return months
+                months[(start + timedelta(days=offset)).strftime("%Y-%m")] += int(count)
+
+    return dict(months)
 
 
-def fetch_snapshot(organization: str, flagship: str, history: list[str]) -> Snapshot:
-    listing, _ = request(f"/orgs/{organization}/repos?type=public&per_page=100&sort=full_name")
+def is_listed(item: Item) -> bool:
+    hidden = item.get("private") or item.get("archived")
+    return not hidden and not item["name"].startswith(".")
+
+
+def latest_release(releases: list[Release]) -> Release | None:
+    stable = [release for release in releases if "-" not in release.tag]
+    return next(iter(stable or releases), None)
+
+
+def to_repo(item: Item, releases: list[Release]) -> Repo:
+    return Repo(
+        name=item["name"],
+        url=item["html_url"],
+        description=item.get("description") or "",
+        stars=int(item.get("stargazers_count", 0)),
+        latest=latest_release(releases),
+    )
+
+
+def fetch_snapshot(*, organization: str, flagship: str, history: list[str]) -> Snapshot:
+    size = PAGING["size"]
+    listing, _ = request(f"/orgs/{organization}/repos?type=public&per_page={size}&sort=full_name")
     repos: list[Repo] = []
     releases: list[Release] = []
-    for item in listing:
-        if item.get("private") or item.get("archived") or item["name"].startswith("."):
-            continue
-        own = sorted(repo_releases(item["full_name"]), key=lambda release: (release.published, release.tag), reverse=True)
-        stable = [release for release in own if "-" not in release.tag]
+
+    for item in filter(is_listed, listing):
+        own = newest_first(repo_releases(item["full_name"]))
         releases.extend(own)
-        latest = (stable or own or [None])[0]
-        repos.append(Repo(item["name"], item["html_url"], item.get("description") or "", int(item.get("stargazers_count", 0)), latest))
+        repos.append(to_repo(item, own))
+
     flagship_name = flagship.split("/")[1]
+
     for legacy in history:
         releases.extend(repo_releases(legacy, flagship_name))
+
     repos.sort(key=lambda repo: (-repo.stars, repo.name.lower()))
-    unique = {(release.repo, release.tag): release for release in reversed(releases)}
-    ordered = sorted(unique.values(), key=lambda release: (release.published, release.repo, release.tag), reverse=True)
-    return Snapshot(tuple(repos), tuple(ordered), first_commit(flagship), commit_activity(flagship))
+    distinct = unique_by(releases, key=lambda release: (release.repo, release.tag))
+
+    return Snapshot(
+        repos=tuple(repos),
+        releases=tuple(newest_first(list(distinct))),
+        first_commit=first_commit(flagship),
+        activity=commit_activity(flagship),
+    )

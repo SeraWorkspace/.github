@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in SeraPlot or one of its tools does not work as documented
+labels: [bug, needs triage]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. A minimal reproduction gets it fixed fastest.
+  - type: dropdown
+    id: binding
+    attributes:
+      label: Where does it happen?
+      options: [Python, JavaScript / WebAssembly, C#, Java, C++, Jupyter notebook, Sera Desktop, VS Code extension, Documentation site]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: For Python, the output of `python -c "import seraplot; print(seraplot.__version__)"`
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest code that shows the problem, for example a single `sp.bar(...)` call.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+      description: Screenshots of the chart help a lot.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser and language runtime versions

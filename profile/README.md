@@ -20,6 +20,7 @@ Warm wishes from the whole workspace, and thank you for every star, issue and pu
 
 <p align="center">
   <a href="https://pypi.org/project/seraplot/"><img src="https://img.shields.io/pypi/v/seraplot?label=PyPI&color=3776ab&logo=python&logoColor=white" alt="PyPI"></a>
+  <a href="https://seraworkspace.github.io/downloads.html"><img src="https://img.shields.io/endpoint?url=https://seraworkspace.github.io/badges/downloads.json" alt="SeraPlot downloads"></a>
   <a href="https://www.npmjs.com/package/seraplot"><img src="https://img.shields.io/npm/v/seraplot?label=npm&color=cb3837&logo=npm&logoColor=white" alt="npm"></a>
   <a href="https://www.nuget.org/packages/SeraPlot"><img src="https://img.shields.io/nuget/v/SeraPlot?label=NuGet&color=512bd4&logo=nuget&logoColor=white" alt="NuGet"></a>
   <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot"><img src="https://img.shields.io/maven-central/v/io.github.feur25/seraplot?label=Maven&color=e76f00&logo=apachemaven&logoColor=white" alt="Maven Central"></a>

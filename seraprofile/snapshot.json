@@ -12,20 +12,26 @@
     "2026-09": 649,
     "2026-10": 113,
     "2026-11": 132,
-    "2026-12": 239
+    "2026-12": 819
   },
   "repos": [
     {
       "name": "sera-desktop",
       "url": "https://github.com/SeraWorkspace/sera-desktop",
-      "description": "Sera Desktop — the SeraPlot studio for Windows, macOS and Linux, written in Rust",
+      "description": "Sera Desktop: an offline, no-code data studio built on SeraPlot. Open CSV, Excel, Parquet, JSON, SQLite or a SQL server, explore and clean the data, chart it in 2D, 3D and on maps, with Python and Jupyter built in. Windows, macOS and Linux.",
       "stars": 1,
-      "latest": null
+      "latest": {
+        "repo": "sera-desktop",
+        "tag": "v0.1.0",
+        "name": "Sera Desktop v0.1.0",
+        "published": "2026-12-23",
+        "url": "https://github.com/SeraWorkspace/sera-desktop/releases/tag/v0.1.0"
+      }
     },
     {
       "name": "Sera-workspace",
       "url": "https://github.com/SeraWorkspace/Sera-workspace",
-      "description": "Sera — a pure-Rust data ecosystem: SeraPlot charts (2D, 3D, maps, live Pulse), SeraML and SeraDFrame, with Python, JavaScript/WASM, C#, C++ and Java bindings",
+      "description": "SeraPlot: interactive charts from one Rust engine for Python, JavaScript (WebAssembly), C#, Java and C++. 100+ chart types, 3D charts, maps and live charts as self-contained HTML. A Plotly and Matplotlib alternative.",
       "stars": 1,
       "latest": {
         "repo": "Sera-workspace",
@@ -38,14 +44,14 @@
     {
       "name": "notebook-sera",
       "url": "https://github.com/SeraWorkspace/notebook-sera",
-      "description": "",
+      "description": "Jupyter notebooks for SeraPlot: one runnable notebook per chart method, plus canvas compositions and configuration recipes. Open any of them in Colab.",
       "stars": 0,
       "latest": null
     },
     {
       "name": "seraplot-extention-vsce",
       "url": "https://github.com/SeraWorkspace/seraplot-extention-vsce",
-      "description": "SeraPlot for VS Code — live preview, chart studio, gallery, theme studio and a built-in WebAssembly playground",
+      "description": "SeraPlot for VS Code: live chart preview for Python files, chart gallery, theme studio, snippets and a WebAssembly playground.",
       "stars": 0,
       "latest": {
         "repo": "seraplot-extention-vsce",
@@ -54,9 +60,23 @@
         "published": "2026-12-19",
         "url": "https://github.com/SeraWorkspace/seraplot-extention-vsce/releases/tag/v0.14.1"
       }
+    },
+    {
+      "name": "seraworkspace.github.io",
+      "url": "https://github.com/SeraWorkspace/seraworkspace.github.io",
+      "description": "Official site of SeraPlot and Sera: fast charts for Python, JavaScript, C#, C++ and Java, built in Rust",
+      "stars": 0,
+      "latest": null
     }
   ],
   "releases": [
+    {
+      "repo": "sera-desktop",
+      "tag": "v0.1.0",
+      "name": "Sera Desktop v0.1.0",
+      "published": "2026-12-23",
+      "url": "https://github.com/SeraWorkspace/sera-desktop/releases/tag/v0.1.0"
+    },
     {
       "repo": "seraplot-extention-vsce",
       "tag": "v0.14.1",

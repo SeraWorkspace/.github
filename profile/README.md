@@ -15,19 +15,19 @@
 47 2D chart families, 55 3D charts and 7 map types. An open-source, MIT-licensed alternative to Plotly and Matplotlib.</p>
 
 <p align="center">
-  <a href="https://seraworkspace.github.io/Sera-workspace/"><img src="https://img.shields.io/badge/docs-seraworkspace.github.io-2b4aa8?style=for-the-badge" alt="Documentation"></a>
-  <a href="https://github.com/SeraWorkspace/Sera-workspace/discussions"><img src="https://img.shields.io/badge/community-discussions-c9a46a?style=for-the-badge" alt="Discussions"></a>
-  <a href="https://github.com/SeraWorkspace/Sera-workspace/releases/latest"><img src="https://img.shields.io/github/v/release/SeraWorkspace/Sera-workspace?style=for-the-badge&color=1e3a8a&label=release" alt="Latest release"></a>
+  <a href="https://seraworkspace.github.io/Sera-workspace/"><img src="https://seraworkspace.github.io/badges/large/docs.svg" alt="Documentation"></a>
+  <a href="https://github.com/SeraWorkspace/Sera-workspace/discussions"><img src="https://seraworkspace.github.io/badges/large/community.svg" alt="Discussions"></a>
+  <a href="https://github.com/SeraWorkspace/Sera-workspace/releases/latest"><img src="https://seraworkspace.github.io/badges/large/release.svg" alt="Latest release"></a>
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/seraplot/"><img src="https://img.shields.io/pypi/v/seraplot?label=PyPI&color=3776ab&logo=python&logoColor=white" alt="PyPI"></a>
-  <a href="https://seraworkspace.github.io/downloads.html"><img src="https://img.shields.io/endpoint?url=https://seraworkspace.github.io/badges/downloads.json" alt="SeraPlot downloads"></a>
-  <a href="https://www.npmjs.com/package/seraplot"><img src="https://img.shields.io/npm/v/seraplot?label=npm&color=cb3837&logo=npm&logoColor=white" alt="npm"></a>
-  <a href="https://www.nuget.org/packages/SeraPlot"><img src="https://img.shields.io/nuget/v/SeraPlot?label=NuGet&color=512bd4&logo=nuget&logoColor=white" alt="NuGet"></a>
-  <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot"><img src="https://img.shields.io/maven-central/v/io.github.feur25/seraplot?label=Maven&color=e76f00&logo=apachemaven&logoColor=white" alt="Maven Central"></a>
-  <img src="https://img.shields.io/badge/core-Rust-b7410e?logo=rust&logoColor=white" alt="Rust">
-  <img src="https://img.shields.io/badge/web-WebAssembly-654ff0?logo=webassembly&logoColor=white" alt="WebAssembly">
+  <a href="https://pypi.org/project/seraplot/"><img src="https://seraworkspace.github.io/badges/pypi.svg" alt="PyPI"></a>
+  <a href="https://seraworkspace.github.io/downloads.html"><img src="https://seraworkspace.github.io/badges/downloads.svg" alt="SeraPlot downloads"></a>
+  <a href="https://www.npmjs.com/package/seraplot"><img src="https://seraworkspace.github.io/badges/npm.svg" alt="npm"></a>
+  <a href="https://www.nuget.org/packages/SeraPlot"><img src="https://seraworkspace.github.io/badges/nuget.svg" alt="NuGet"></a>
+  <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot"><img src="https://seraworkspace.github.io/badges/maven.svg" alt="Maven Central"></a>
+  <img src="https://seraworkspace.github.io/badges/rust.svg" alt="Rust">
+  <img src="https://seraworkspace.github.io/badges/wasm.svg" alt="WebAssembly">
 </p>
 
 <p align="center"><b>Fresh releases</b> · <a href="https://github.com/SeraWorkspace/sera-desktop/releases/tag/v0.1.1">Sera Desktop v0.1.1</a> <sub>Dec 27, 2026</sub> · <a href="https://github.com/SeraWorkspace/seraplot-extention-vsce/releases/tag/v0.14.2">SeraPlot for VS Code 0.14.2</a> <sub>Dec 26, 2026</sub></p>

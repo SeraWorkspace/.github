@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="banners/end-of-year-dark.svg?v=f1f796b5c8">
-    <img src="banners/end-of-year-light.svg?v=70297c4c7c" alt="2026, in charts. 3,972 commits and 17 releases this year." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="banners/end-of-year-dark.svg?v=414c592260">
+    <img src="banners/end-of-year-light.svg?v=bf3e027d01" alt="2026, in charts. 4,103 commits and 17 releases this year." width="100%">
   </picture>
 </p>
 

@@ -1,13 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="banners/end-of-year-dark.svg?v=414c592260">
-    <img src="banners/end-of-year-light.svg?v=bf3e027d01" alt="2026, in charts. 4,103 commits and 17 releases this year." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="banners/new-year-dark.svg?v=dbea60a9be">
+    <img src="banners/new-year-light.svg?v=c6622aae54" alt="Hello, 2027. New year, new data. Plot it well." width="100%">
   </picture>
 </p>
 
 
-<p align="center">That was 2026. The chart above is real: commits to the SeraPlot engine, month by month.<br>
-<sub><i lang="fr">Voilà 2026. Le graphique ci-dessus est réel : les commits du moteur SeraPlot, mois par mois.</i></sub></p>
+<p align="center"><b>New Year's Eve: 2027 starts tonight</b><br>
+Best wishes for 2027. May your pipelines stay green and your axes stay honest.<br>
+<sub><i lang="fr">Meilleurs vœux pour 2027 : des pipelines au vert et des axes honnêtes.</i></sub></p>
 
 <h3 align="center">SeraPlot: a pure-Rust charting engine, in every language you ship.</h3>
 
@@ -110,4 +111,4 @@ chart.save("revenue.html")
 - Looking for a first contribution? Try a **[good first issue](https://github.com/SeraWorkspace/Sera-workspace/issues?q=is%3Aopen+label%3A%22good+first+issue%22)** or a **[desktop app task](https://github.com/SeraWorkspace/sera-desktop/issues)**.
 - `main` is protected on every repository: branch off, open a pull request, CI does the rest.
 
-<p align="center"><sub>Made with Rust · MIT licensed · Documentation in English and French · Year in review · refreshed daily</sub></p>
+<p align="center"><sub>Made with Rust · MIT licensed · Documentation in English and French · New Year · refreshed daily</sub></p>

@@ -6,7 +6,7 @@
 </p>
 
 
-<p align="center"><b>New Year's Eve: 2027 starts tonight</b><br>
+<p align="center"><b>Happy New Year</b><br>
 Best wishes for 2027. May your pipelines stay green and your axes stay honest.<br>
 <sub><i lang="fr">Meilleurs vœux pour 2027 : des pipelines au vert et des axes honnêtes.</i></sub></p>
 

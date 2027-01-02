@@ -31,7 +31,7 @@ Best wishes for 2027. May your pipelines stay green and your axes stay honest.<b
   <img src="https://seraworkspace.github.io/badges/wasm.svg" alt="WebAssembly">
 </p>
 
-<p align="center"><b>Fresh releases</b> · <a href="https://github.com/SeraWorkspace/sera-desktop/releases/tag/v0.1.1">Sera Desktop v0.1.1</a> <sub>Dec 27, 2026</sub> · <a href="https://github.com/SeraWorkspace/seraplot-extention-vsce/releases/tag/v0.14.2">SeraPlot for VS Code 0.14.2</a> <sub>Dec 26, 2026</sub></p>
+<p align="center"><b>Fresh releases</b> · <a href="https://github.com/SeraWorkspace/sera-desktop/releases/tag/v0.1.1">Sera Desktop v0.1.1</a> <sub>Dec 27, 2026</sub></p>
 
 ---
 
